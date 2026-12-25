@@ -42,13 +42,18 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 <p><span class="badge">☰ synthesize</span><span class="badge">☱ validate</span><span class="badge">☲ ground</span><span class="badge">☳ act</span><span class="badge">☴ tension</span><span class="badge">☵ uncertainty</span><span class="badge">☶ halt</span><span class="badge">☷ eof</span></p>
 </header>
 <main>
-<h2>Snapshot</h2>
+<h2>Sample snapshot (illustrative values, not live data)</h2>
 <div class="cards">
 <div class="card"><b>17</b><span>jobs done</span></div>
 <div class="card"><b>2.0m</b><span>median duration</span></div>
 <div class="card"><b>☲ li</b><span>[bagua:li:101:5:evidenced-policy:ground]</span></div>
 </div>
-<p>Budget window: 2026-12-25 → 2027-01-31 (38 days).</p>
+<p>Default budget target date: 2027-01-31.</p>
+<h2>Usage</h2>
+<pre>export KIRO_MCP_TOKEN=...
+kiro-meter report --url https://your-gateway.example --max-jobs 20
+kiro-meter jobs --url ... --status failed
+kiro-meter explain</pre>
 <h2>Bagua tags are greppable</h2>
 <pre>[bagua:li:101:5:evidenced-policy:ground]     # grounded: output, diff, sha or file:line
 [bagua:xun:011:3:typed-claim:tension]        # named blocker or conflict

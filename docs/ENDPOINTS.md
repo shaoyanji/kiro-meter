@@ -10,3 +10,7 @@
 - `tools/call kiro_result {job_id,wait_seconds,max_bytes}` long-polls.
 
 kiro-meter only reads. It never submits or cancels jobs.
+
+Responses to `tools/call` are read from `result.structuredContent`, else from
+`result.content[].text` parsed as JSON, else from `result` itself. Requests send
+`Authorization: Bearer <token>`. A 401/403 is reported as an auth failure.

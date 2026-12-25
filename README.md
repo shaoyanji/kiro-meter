@@ -14,8 +14,24 @@ Meter and budget tracker for kiro-mcp jobs, sessions and output volume
 ## Quick start
 
 ```bash
-go test ./...
+go build -o kiro-meter .
+export KIRO_MCP_TOKEN=...            # read from env only; or use --token-file PATH
+./kiro-meter report --url https://your-gateway.example --max-jobs 20
+./kiro-meter report --url ... --json --html report.html
+./kiro-meter jobs   --url ... --status failed
+./kiro-meter result --url ... --job-id JOB
+./kiro-meter explain
 ```
+
+`report` flags: `--limit` (default 100), `--since`/`--until` (YYYY-MM-DD, UTC; `--until`
+defaults to 2027-01-31), `--max-jobs` (jobs/day cap, 0 = unset), `--json`, `--html PATH`.
+There is no default gateway URL. Exit codes: 0 ok, 1 gateway unreachable/auth/unhealthy
+(a `kan` report is still printed), 2 usage error or missing token.
+
+Bagua posture: `gen` budget cap exceeded, else `kan` gateway unreachable/auth failure/healthz
+not ok, else `xun` failure_rate >= 0.2, else `li`.
+
+Develop: `go vet ./... && go test ./... -count=1`.
 
 See [`docs/`](docs/) for endpoints and architecture, [`SPEC.md`](SPEC.md) for the
 reviewed build spec, and the [live demo](https://shaoyanji.github.io/kiro-meter/).
